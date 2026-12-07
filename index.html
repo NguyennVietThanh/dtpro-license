@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DT PRO Key">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2b2842">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<title>DT PRO Key</title>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-brand">
+    <img src="icon-192.png" alt="" class="bar-logo">
+    <div class="bar-title">DT PRO Key <span class="bar-sub">Tạo mã cho DT DESIGN PRO</span></div>
+  </div>
+  <button type="button" id="btnKhoaNgay" class="bar-btn" hidden>Khoá</button>
+</header>
+
+<main>
+  <!-- Safari vừa mở từ mã QR khoá trên máy tính -->
+  <section id="scrNhan" class="screen" hidden>
+    <div class="card">
+      <h2>Đã nhận mã khoá</h2>
+      <p>Mã này đã được khoá bằng mật khẩu bạn đặt trên máy tính.</p>
+      <button type="button" id="nhanCopy" class="btn primary">Sao chép mã khoá</button>
+      <p id="nhanTT" class="msg"></p>
+      <label class="lbl" for="nhanMa">Mã khoá (nút trên không chép được thì giữ ngón tay vào ô → Chọn tất cả → Sao chép)</label>
+      <textarea id="nhanMa" rows="3" readonly spellcheck="false"></textarea>
+      <ol class="steps">
+        <li>Nếu chưa cài app: bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) &rarr; <b>Thêm vào MH chính</b>.</li>
+        <li>Mở app <b>DT PRO Key</b> trên màn hình chính.</li>
+        <li>Ở màn hình <b>Cài khoá</b>: bấm <b>Dán</b>, nhập mật khẩu, bấm <b>Cài khoá</b>.</li>
+      </ol>
+      <button type="button" id="nhanDungLuon" class="btn">Dùng luôn trong Safari</button>
+    </div>
+  </section>
+
+  <!-- Chưa có khoá / đang cập nhật khoá -->
+  <section id="scrCai" class="screen" hidden>
+    <div id="goiYCai" class="note" hidden>
+      Nên cài lên màn hình chính: bấm <b>Chia sẻ</b> &rarr; <b>Thêm vào MH chính</b>, rồi mở từ biểu tượng.
+      Như vậy dùng được khi không có mạng và iPhone không tự xoá khoá.
+    </div>
+    <div class="card">
+      <h2 id="caiTieuDe">Cài khoá</h2>
+      <ol class="steps">
+        <li>Trên máy tính mở SketchUp, Ruby Console chạy lệnh <b>chuyển khoá</b>, đặt mật khẩu &rarr; hiện mã QR.</li>
+        <li>Mở <b>Camera</b> iPhone quét mã đó &rarr; Safari mở &rarr; bấm <b>Sao chép mã khoá</b>.</li>
+        <li>Quay lại đây, bấm <b>Dán</b>, nhập mật khẩu, bấm <b>Cài khoá</b>.</li>
+      </ol>
+      <label class="lbl" for="caiMa">Mã khoá</label>
+      <div class="row">
+        <textarea id="caiMa" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán mã khoá vào đây"></textarea>
+        <button type="button" id="caiDan" class="btn small">Dán</button>
+      </div>
+      <p id="caiMaTT" class="hint"></p>
+      <label class="lbl" for="caiMk">Mật khẩu</label>
+      <input id="caiMk" type="password" autocomplete="current-password">
+      <button type="button" id="btnCai" class="btn primary">Cài khoá</button>
+      <p id="caiTT" class="msg"></p>
+    </div>
+    <button type="button" id="caiHuy" class="link" hidden>Thôi, giữ khoá cũ</button>
+  </section>
+
+  <!-- Đã có khoá, đang khoá -->
+  <section id="scrMo" class="screen" hidden>
+    <div class="card center">
+      <img src="icon-192.png" alt="" class="lock-logo">
+      <h2>Mở khoá</h2>
+      <p class="muted">Vân tay khoá: <span id="moVanTay" class="mono"></span></p>
+      <label class="lbl left" for="moMk">Mật khẩu</label>
+      <input id="moMk" type="password" autocomplete="current-password">
+      <button type="button" id="btnMo" class="btn primary">Mở khoá</button>
+      <p id="moTT" class="msg"></p>
+    </div>
+    <button type="button" id="moXoaKhoa" class="link danger">Xoá khoá khỏi điện thoại này</button>
+  </section>
+
+  <!-- Đã mở khoá -->
+  <section id="scrChinh" class="screen" hidden>
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="tabTao">Tạo mã</button>
+      <button type="button" class="tab" data-tab="tabKiem">Kiểm tra</button>
+      <button type="button" class="tab" data-tab="tabSo">Sổ</button>
+      <button type="button" class="tab" data-tab="tabCaiDat">Cài đặt</button>
+    </nav>
+
+    <div id="tabTao" class="panel">
+      <div class="card">
+        <label class="lbl first" for="tMay">Mã phần cứng khách gửi</label>
+        <div class="row">
+          <input id="tMay" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX">
+          <button type="button" id="tMayDan" class="btn small">Dán</button>
+        </div>
+        <p id="tMayTT" class="hint"></p>
+
+        <label class="lbl" for="tKhach">Tên khách hàng <span class="muted">(để ghi sổ)</span></label>
+        <input id="tKhach" type="text" maxlength="120" autocomplete="off">
+
+        <span class="lbl">Cấp cho khách</span>
+        <div class="choices">
+          <label class="choice wide strong"><input type="checkbox" id="qKichHoat" checked> Mã kích hoạt DT DESIGN PRO</label>
+        </div>
+        <div class="bo-head">
+          <span class="lbl inline">Bộ mẫu khách mua</span>
+          <button type="button" id="boTatCa" class="link inline">Chọn tất cả</button>
+        </div>
+        <div id="boDs" class="choices"></div>
+        <p id="boTrong" class="hint warn" hidden>Gói khoá trên điện thoại chưa có bộ mẫu nào.</p>
+
+        <label class="lbl" for="tGhiChu">Ghi chú <span class="muted">(chỉ lưu vào sổ, không gửi khách)</span></label>
+        <input id="tGhiChu" type="text" maxlength="200" autocomplete="off">
+
+        <button type="button" id="btnTao" class="btn primary big">TẠO MÃ</button>
+        <p id="tTT" class="msg"></p>
+      </div>
+
+      <div id="tKetQuaBox" class="card" hidden>
+        <div id="kqKhBox">
+          <label class="lbl first" for="kqKh">Mã kích hoạt</label>
+          <textarea id="kqKh" rows="3" readonly spellcheck="false"></textarea>
+          <button type="button" id="kqKhCopy" class="btn small mt">Sao chép mã kích hoạt</button>
+        </div>
+        <div id="kqBoBox">
+          <label class="lbl" for="kqBo">Mã mở bộ <span id="kqBoTen" class="muted"></span></label>
+          <textarea id="kqBo" rows="4" readonly spellcheck="false"></textarea>
+          <button type="button" id="kqBoCopy" class="btn small mt">Sao chép mã mở bộ</button>
+        </div>
+        <button type="button" id="btnChiaSe" class="btn primary">Gửi cho khách (Zalo, Messenger...)</button>
+        <p class="hint">Gửi cả lời hướng dẫn nhập mã kèm theo.</p>
+        <button type="button" id="btnKhachMoi" class="btn">Làm khách khác</button>
+        <p id="kqTT" class="msg"></p>
+      </div>
+    </div>
+
+    <div id="tabKiem" class="panel" hidden>
+      <div class="card">
+        <label class="lbl first" for="kMa">Mã cần kiểm (DTP1-... hoặc DTB1-...)</label>
+        <div class="row">
+          <textarea id="kMa" rows="4" spellcheck="false" autocapitalize="off"></textarea>
+          <button type="button" id="kDan" class="btn small">Dán</button>
+        </div>
+        <label class="lbl" for="kMay">Mã phần cứng của máy</label>
+        <input id="kMay" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX">
+        <button type="button" id="btnKiem" class="btn primary">Kiểm tra</button>
+        <div id="kKetQua" class="result"></div>
+      </div>
+    </div>
+
+    <div id="tabSo" class="panel" hidden>
+      <div class="card">
+        <input id="sTim" type="search" placeholder="Tìm tên khách, mã phần cứng, ghi chú">
+        <p id="sDem" class="muted"></p>
+        <div id="sDanhSach"></div>
+        <div class="row gap">
+          <button type="button" id="btnXuatSo" class="btn">Xuất sổ</button>
+          <button type="button" id="btnXoaSo" class="btn danger">Xoá sổ</button>
+        </div>
+        <p id="sTT" class="msg"></p>
+      </div>
+    </div>
+
+    <div id="tabCaiDat" class="panel" hidden>
+      <div class="card">
+        <div class="kv"><span>Vân tay khoá</span><b id="cdVanTay" class="mono"></b></div>
+        <div class="kv"><span>Gói khoá tạo lúc</span><b id="cdNgay"></b></div>
+        <div class="kv"><span>Bộ mẫu có khoá</span><b id="cdBo"></b></div>
+        <p class="muted">Có bộ mẫu MỚI (khóa thêm danh mục) thì phải chuyển khoá lại từ máy tính.</p>
+        <button type="button" id="cdCapNhat" class="btn">Cập nhật khoá từ máy tính</button>
+        <label class="lbl" for="cdTuKhoa">Tự khoá khi không dùng</label>
+        <select id="cdTuKhoa">
+          <option value="2">2 phút</option>
+          <option value="5">5 phút</option>
+          <option value="10">10 phút</option>
+          <option value="30">30 phút</option>
+        </select>
+        <button type="button" id="cdXoaKhoa" class="btn danger">Xoá khoá khỏi điện thoại này</button>
+        <p class="muted center">DT PRO Key <span id="cdPhienBan"></span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="lic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

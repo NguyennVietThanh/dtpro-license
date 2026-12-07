@@ -1,0 +1,128 @@
+/* Giao diện app DT PRO Key (iPhone) + trang chuyển khoá trên máy tính. Màu theo DT DESIGN PRO. */
+:root {
+  --nen: #f1f0f6;
+  --the: #ffffff;
+  --dam: #2b2842;
+  --tim: #4a4473;
+  --cam: #e65a14;
+  --chu: #1f1d2b;
+  --mo: #6e6a85;
+  --vien: #dcd9e6;
+  --ok: #157f3b;
+  --loi: #c0392b;
+  --canh: #b26a00;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--chu);
+  background: var(--nen);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+[hidden] { display: none !important; }
+
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: linear-gradient(135deg, var(--dam), var(--tim));
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(43, 40, 66, .25);
+}
+.bar-brand { display: flex; align-items: center; }
+.bar-logo { width: 36px; height: 36px; border-radius: 9px; margin-right: 10px; background: #fff; }
+.bar-title { font-weight: 700; font-size: 18px; letter-spacing: .2px; }
+.bar-sub { display: block; font-weight: 400; font-size: 12px; color: #ffb48c; }
+.bar-btn {
+  border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.08); color: #fff;
+  border-radius: 9px; padding: 6px 14px; font-size: 15px;
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 12px; }
+.card { background: var(--the); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(43,40,66,.08); }
+.center { text-align: center; }
+.lock-logo { width: 96px; height: 96px; border-radius: 22px; margin: 6px auto 4px; display: block; box-shadow: 0 6px 18px rgba(43,40,66,.22); }
+h2 { margin: 0 0 8px; font-size: 20px; }
+p { margin: 6px 0; }
+.muted { color: var(--mo); font-size: 14px; font-weight: 400; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .3px; }
+.steps { padding-left: 20px; margin: 8px 0 14px; color: var(--chu); }
+.steps li { margin-bottom: 6px; }
+.note { background: #fff4ec; border: 1px solid #f6c3a4; border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 14px; }
+
+.lbl { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+.lbl.first { margin-top: 0; }
+.lbl.left { text-align: left; }
+.lbl.inline { display: inline; margin: 0; }
+input[type=text], input[type=password], input[type=search], select, textarea {
+  width: 100%; font-size: 16px; padding: 10px 12px;
+  border: 1px solid var(--vien); border-radius: 10px; background: #fff; color: var(--chu);
+  -webkit-appearance: none; appearance: none;
+}
+textarea { resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; word-break: break-all; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--tim); outline-offset: 0; border-color: var(--tim); }
+
+.row { display: flex; align-items: flex-start; }
+.row > * + * { margin-left: 8px; }
+.row > input, .row > textarea { flex: 1; min-width: 0; }
+.row.gap { margin-top: 10px; }
+.row.gap > .btn { flex: 1; margin-top: 0; }
+
+.choices { display: flex; flex-wrap: wrap; margin: -4px; }
+.choice {
+  display: flex; align-items: center; margin: 4px; padding: 10px 12px;
+  border: 1px solid var(--vien); border-radius: 10px; font-size: 15px; background: #faf9fd;
+}
+.choice.wide { flex-basis: 100%; }
+.choice.strong { font-weight: 600; }
+.choice input { margin: 0 10px 0 0; width: 20px; height: 20px; accent-color: var(--cam); flex: none; }
+.bo-head { display: flex; align-items: baseline; justify-content: space-between; margin: 14px 0 6px; }
+
+.btn {
+  display: block; width: 100%; margin-top: 12px; padding: 12px 14px;
+  font-size: 16px; font-weight: 600; border-radius: 12px;
+  border: 1px solid var(--vien); background: #fff; color: var(--tim);
+}
+.btn.primary { background: var(--tim); border-color: var(--tim); color: #fff; }
+.btn.big { padding: 16px; font-size: 18px; letter-spacing: .6px; background: linear-gradient(135deg, var(--cam), #f07a3a); border-color: var(--cam); }
+.btn.small { width: auto; margin-top: 0; padding: 10px 14px; font-size: 15px; white-space: nowrap; }
+.btn.mt { margin-top: 8px; }
+.btn.danger { color: var(--loi); }
+.btn:disabled { opacity: .5; }
+.btn:active { transform: scale(.99); }
+.link { display: block; margin: 8px auto; background: none; border: 0; color: var(--tim); font-size: 15px; padding: 10px; }
+.link.inline { display: inline; margin: 0; padding: 0 2px; font-size: 14px; font-weight: 600; }
+.link.danger { color: var(--loi); }
+
+.msg { min-height: 1em; font-size: 14px; margin-top: 10px; word-break: break-word; }
+.msg.ok { color: var(--ok); font-weight: 600; }
+.msg.err { color: var(--loi); font-weight: 600; }
+.hint { font-size: 13px; margin: 4px 0 0; color: var(--mo); }
+.hint.ok { color: var(--ok); }
+.hint.warn { color: var(--canh); }
+
+.tabs { display: flex; background: var(--the); border-radius: 12px; padding: 4px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(43,40,66,.08); }
+.tab { flex: 1; border: 0; background: transparent; padding: 10px 4px; font-size: 15px; border-radius: 9px; color: var(--mo); }
+.tab.active { background: var(--tim); color: #fff; font-weight: 600; }
+
+.result { margin-top: 12px; }
+.kv { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #efedf5; font-size: 14px; }
+.kv span { color: var(--mo); margin-right: 12px; }
+.kv b { text-align: right; word-break: break-word; }
+
+.so-item { border: 1px solid var(--vien); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.so-ten { font-weight: 700; }
+.so-dong { font-size: 13px; color: var(--chu); word-break: break-all; }
+
+.offscreen { position: fixed; top: -1000px; left: 0; opacity: 0; }
+
+/* Trang máy tính (cong_cu/chuyen_khoa.html) */
+.pc main { max-width: 900px; }
+.pc .grid { display: flex; flex-wrap: wrap; margin: -6px; }
+.pc .grid > .card { flex: 1 1 380px; margin: 6px; }
+.qr-box { text-align: center; margin-top: 12px; }
+.qr-box canvas { max-width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--vien); }
+.warn-box { background: #fdecea; border: 1px solid #f3b8b1; color: #7a1d12; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 10px; }
+.url { word-break: break-all; font-size: 13px; color: var(--mo); }
